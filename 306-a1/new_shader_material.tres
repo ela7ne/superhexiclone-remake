@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bedti0c08l4rs"]
+
+[ext_resource type="Shader" path="res://node_2d.gdshader" id="1_i03au"]
+
+[resource]
+shader = ExtResource("1_i03au")
