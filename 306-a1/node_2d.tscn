@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bwxg00qsvq50q"]
+[gd_scene load_steps=6 format=3 uid="uid://bwxg00qsvq50q"]
 
 [ext_resource type="Shader" path="res://node_2d.gdshader" id="1_hjtao"]
 [ext_resource type="Texture2D" uid="uid://b1qfaaf1gwm65" path="res://circle.png" id="2_dtatn"]
+[ext_resource type="Script" path="res://player.gd" id="2_qr36v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2by1t"]
 shader = ExtResource("1_hjtao")
@@ -23,9 +24,11 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Player" type="Node2D" parent="."]
+script = ExtResource("2_qr36v")
 
 [node name="PlayerSprite" type="Sprite2D" parent="Player"]
 texture = ExtResource("2_dtatn")
+offset = Vector2(0, -100)
 
 [node name="Area2D" type="Area2D" parent="Player/PlayerSprite"]
 
