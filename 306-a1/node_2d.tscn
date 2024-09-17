@@ -1,12 +1,35 @@
-[gd_scene format=3 uid="uid://bwxg00qsvq50q"]
+[gd_scene load_steps=5 format=3 uid="uid://bwxg00qsvq50q"]
+
+[ext_resource type="Shader" path="res://node_2d.gdshader" id="1_hjtao"]
+[ext_resource type="Texture2D" uid="uid://b1qfaaf1gwm65" path="res://circle.png" id="2_dtatn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2by1t"]
+shader = ExtResource("1_hjtao")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t7xff"]
+radius = 15.0
 
 [node name="Node2D" type="Node2D"]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_2by1t")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Player" type="Node2D" parent="."]
+
+[node name="PlayerSprite" type="Sprite2D" parent="Player"]
+texture = ExtResource("2_dtatn")
+
+[node name="Area2D" type="Area2D" parent="Player/PlayerSprite"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/PlayerSprite/Area2D"]
+shape = SubResource("CircleShape2D_t7xff")
+
+[node name="Camera2D" type="Camera2D" parent="."]
