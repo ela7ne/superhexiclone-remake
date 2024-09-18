@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://7gq74b5ov34e"]
+
+[ext_resource type="Script" path="res://obstacle.gd" id="1_yo7c0"]
+
+[node name="Obstacle" type="AnimatableBody2D"]
+script = ExtResource("1_yo7c0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(-0.5, 0.5)
+scale = Vector2(1.05, 0.95)
+polygon = PackedVector2Array(-63.3333, -86.8421, -36.6667, -73.1579, -72.8571, -0.526316, -40.4762, 64.7368, 40.4762, 64.7368, 72.8571, 0.526316, 36.6667, -73.1579, 64.2857, -86.8421, 107.143, 0.526316, 59.5238, 95.2632, -58.5714, 95.2632, -107.143, 1.57895)
+
+[node name="Line2D" type="Line2D" parent="CollisionPolygon2D"]
+points = PackedVector2Array(-50, -80, -90, 0, -50, 80, 50, 80, 90, 0, 50, -80)
+width = 30.0
